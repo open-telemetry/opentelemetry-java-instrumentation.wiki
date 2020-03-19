@@ -43,11 +43,15 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
  * HTTP HEAD
  * HTTP POST
  * HTTP PUT
+ * _Notes_
+   * Change to INTERNAL spans, because AWS SDK is a layer on top of HTTP Client
 
 **aws-sdk-2.2 (CLIENT)**
  * HTTP GET
  * HTTP POST
  * HTTP PUT
+ * _Notes_
+   * Change to INTERNAL spans, because AWS SDK is a layer on top of HTTP Client
 
 **google-http-client-1.19 (CLIENT)**
  * HTTP GET
@@ -65,7 +69,7 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
  * HTTP POST
  * HTTP PUT
 
-**io.opentelemetry.instrumentation.auto.jaxrs-client-2.0 (CLIENT)**
+**jaxrs-client-2.0 (CLIENT)**
  * HTTP GET
  * HTTP HEAD
  * HTTP POST
@@ -89,6 +93,11 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
 
 **netty-4.0 (INTERNAL)**
  * netty.connect
+ * _Notes_
+   * This span is only captured if there is an error connecting to remote host (before we know if user is going to send GET/POST/etc)
+   * Also this applies to all Netty client connections, not only HTTP (not sure if this is good or bad?)
+   * Change span kind to `CLIENT`
+   * Change span name `CONNECT`
 
 **netty-4.0 (SERVER)**
  * HTTP GET
@@ -101,6 +110,8 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
 
 **netty-4.1 (INTERNAL)**
  * netty.connect
+ * _Notes_
+   * Same as above for netty-4.0
 
 **netty-4.1 (SERVER)**
  * HTTP GET
@@ -115,17 +126,13 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
  * HTTP GET
 
 **servlet-3.0 (SERVER)**
- * GET /error-status
- * GET /exception
- * GET /path/{id}/param
- * GET /query
- * GET /redirect
- * GET /success
  * HTTP GET
  * HTTP POST
 
 **twilio (CLIENT)**
  * twilio.sdk
+ * _Notes_
+   * Change to INTERNAL spans, because Twilio is a layer on top of HTTP Client
 
 ## RPC
 
@@ -139,10 +146,8 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
  * example.Greeter/Conversation
  * example.Greeter/SayHello
 
-**io.opentelemetry.instrumentation.auto.rmi (SERVER)**
+**rmi (SERVER)**
  * rmi.request
- * _Notes_
-   * Change library name to `io.opentelemetry.auto.rmi`
 
 **rmi (CLIENT)**
  * rmi.invoke
@@ -248,7 +253,7 @@ Only guidance is https://github.com/open-telemetry/opentelemetry-specification/b
  * hibernate.transaction.commit
  * hibernate.update
 
-**io.opentelemetry.instrumentation.auto.spring-webflux-5.0 (SERVER)**
+**spring-webflux-5.0 (SERVER)**
  * EchoHandlerFunction.handle
  * ResourceWebHandler.handle
  * TestController.getFooModel
