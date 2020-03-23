@@ -187,24 +187,24 @@ Should conform to (soon to be merged) https://github.com/open-telemetry/opentele
  * queue/someQueue
  * queue/SpringListenerJMS1
  * queue/SpringTemplateJMS1
- * queue/<temporary>
+ * queue/&lt;temporary&gt;
  * topic/someTopic
- * topic/<temporary>
+ * topic/&lt;temporary&gt;
 
 **jms-1.1 (CONSUMER)**
  * queue/someQueue
  * queue/SpringListenerJMS1
- * queue/<temporary>
+ * queue/&lt;temporary&gt;
  * topic/someTopic
- * topic/<temporary>
+ * topic/&lt;temporary&gt;
 
 **jms-1.1 (PRODUCER)**
  * queue/someQueue
  * queue/SpringListenerJMS1
  * queue/SpringTemplateJMS1
- * queue/<temporary>
+ * queue/&lt;temporary&gt;
  * topic/someTopic
- * topic/<temporary>
+ * topic/&lt;temporary&gt;
 
 **kafka-clients-0.11 (CONSUMER)**
  * shared.topic
@@ -223,21 +223,21 @@ Should conform to (soon to be merged) https://github.com/open-telemetry/opentele
  * basic.consume
  * Channel.basicConsume
  * exchange.declare
- * <generated>
+ * &lt;generated&gt;
  * queue.bind
  * queue.declare
  * some-routing-queue
 
 **rabbitmq-amqp-2.7 (CONSUMER)**
- * <generated>
+ * &lt;generated&gt;
  * some-queue
 
 **rabbitmq-amqp-2.7 (PRODUCER)**
- * <default> -> <generated>
- * <default> -> some-routing-queue
- * some-error-exchange -> <all>
- * some-exchange -> <all>
- * some-exchange -> some-routing-key
+ * &lt;default&gt; -&gt; &lt;generated&gt;
+ * &lt;default&gt; -&gt; some-routing-queue
+ * some-error-exchange -&gt; &lt;all&gt;
+ * some-exchange -&gt; &lt;all&gt;
+ * some-exchange -&gt; some-routing-key
 
 ## INTERNAL
 
