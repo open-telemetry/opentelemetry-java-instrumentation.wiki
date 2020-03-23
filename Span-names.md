@@ -83,18 +83,23 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
  * example.Greeter/Conversation
  * example.Greeter/SayHello
 
-**rmi (SERVER)**
- * rmi.request
-
 **rmi (CLIENT)**
- * rmi.invoke
+ * Greeter.exceptional
+ * Greeter.hello
+
+**rmi (SERVER)**
+ * Server.exceptional
+ * Server.hello
+ * ServerLegacy.hello
 
 ## Database
 
 Should conform to https://github.com/open-telemetry/opentelemetry-specification/blob/master/specification/data-database.md.
 
 **cassandra-3.0 (CLIENT)**
- * cassandra.query
+ * CREATE TABLE sync_test.users ( id UUID PRIMARY KEY, name text )
+ * INSERT INTO sync_test.users (id, name) values (uuid(), '?')
+ * SELECT * FROM users where name = '?' ALLOW FILTERING
 
 **geode-1.7 (CLIENT)**
  * clear
@@ -105,56 +110,134 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
  * remove
 
 **jdbc (CLIENT)**
- * database.connection
- * database.query
+ * select id from Value where id =?
+ * {call TEST_PROC()}
+ * HikariDataSource.getConnection
 
 **jedis-1.4 (CLIENT)**
- * redis.query
+ * FLUSHALL
+ * GET
+ * RANDOMKEY
+ * SET
 
 **lettuce-5.0 (CLIENT)**
- * redis.query
+ * COMMAND
+ * CONNECT
+ * DEBUG
+ * DEL
+ * GET
+ * HGETALL
+ * HMSET
+ * LPUSH
+ * RANDOMKEY
+ * SADD
+ * SET
+ * SHUTDOWN
 
 **mongo (CLIENT)**
- * mongo.query
+ * { "count" : "testCollection", "query" : { } }
+ * { "create" : "testCollection", "capped" : "?" }
+ * { "delete" : "?", "ordered" : "?", "deletes" : [{ "q" : { "password" : "?" }, "limit" : "?" }] }
+ * { "insert" : "testCollection", "ordered" : "?", "documents" : [{ "_id" : "?", "password" : "?" }] }
+ * { "update" : "?", "ordered" : "?", "updates" : [{ "q" : { "password" : "?" }, "u" : { "$set" : { "password" : "?" } } }] }
 
 **rxjava-1.0 (CLIENT)**
- * couchbase.call
+ * Bucket.bucketManager
+ * Bucket.close
+ * Bucket.get
+ * BucketManager.insertDesignDocument
+ * BucketManager.upsertDesignDocument
+ * Bucket.remove
+ * Bucket.upsert
+ * Cluster.clusterManager
+ * Cluster.disconnect
+ * ClusterManager.hasBucket
+ * ClusterManager.info
+ * Cluster.openBucket
+ * SimpleN1qlQuery{statement=SELECT mockrow}
+ * ViewQuery(doc/all){params="reduce=false&stale=false"}
+ * ViewQuery(doc/all){params="reduce=false&stale=false", includeDocs}
+ * ViewQuery(doc/all){params="reduce=false&stale=update_after"}
  * _Notes_
-   * Report with instrumentation library `couchbase`, not `rxjava`
+   * Report these with instrumentation library `couchbase`, not `rxjava`
 
 **spymemcached-2.12 (CLIENT)**
- * memcached.query
+ * add
+ * append
+ * cas
+ * decr
+ * delete
+ * get
+ * getAndTouch
+ * getBulk
+ * gets
+ * incr
+ * prepend
+ * replace
+ * set
+ * touch
 
 ## Messaging
 
 Should conform to (soon to be merged) https://github.com/open-telemetry/opentelemetry-specification/pull/418.
 
 **jms-1.1 (CLIENT)**
- * jms.consume
+ * jms.receive
+ * jms.receiveNoWait
+ * queue/someQueue
+ * queue/SpringListenerJMS1
+ * queue/SpringTemplateJMS1
+ * queue/<temporary>
+ * topic/someTopic
+ * topic/<temporary>
 
 **jms-1.1 (CONSUMER)**
- * jms.onMessage
+ * queue/someQueue
+ * queue/SpringListenerJMS1
+ * queue/<temporary>
+ * topic/someTopic
+ * topic/<temporary>
 
 **jms-1.1 (PRODUCER)**
- * jms.produce
+ * queue/someQueue
+ * queue/SpringListenerJMS1
+ * queue/SpringTemplateJMS1
+ * queue/<temporary>
+ * topic/someTopic
+ * topic/<temporary>
 
 **kafka-clients-0.11 (CONSUMER)**
- * kafka.consume
+ * shared.topic
+ * test.pending
+ * test.processed
 
 **kafka-clients-0.11 (PRODUCER)**
- * kafka.produce
+ * shared.topic
+ * test.pending
+ * test.processed
 
 **kafka-streams-0.11 (CONSUMER)**
- * kafka.consume
+ * test.pending
 
 **rabbitmq-amqp-2.7 (CLIENT)**
- * amqp.command
+ * basic.consume
+ * Channel.basicConsume
+ * exchange.declare
+ * <generated>
+ * queue.bind
+ * queue.declare
+ * some-routing-queue
 
 **rabbitmq-amqp-2.7 (CONSUMER)**
- * amqp.command
+ * <generated>
+ * some-queue
 
 **rabbitmq-amqp-2.7 (PRODUCER)**
- * amqp.command
+ * <default> -> <generated>
+ * <default> -> some-routing-queue
+ * some-error-exchange -> <all>
+ * some-exchange -> <all>
+ * some-exchange -> some-routing-key
 
 ## INTERNAL
 
