@@ -12,7 +12,7 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
 
 **akka-http-10.0 (CLIENT)**
  * HTTP GET/POST/etc
- * HTTP request (?)
+ * HTTP request
 
 **akka-http-10.0 (SERVER)**
  * HTTP GET/POST/etc
@@ -33,7 +33,7 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
  * HTTP GET/POST/etc
 
 **http-url-connection (CLIENT)**
- * file.request (?)
+ * file.request
  * HTTP GET/POST/etc
 
 **jaxrs-client-2.0 (CLIENT)**
@@ -301,13 +301,13 @@ Only guidance is https://github.com/open-telemetry/opentelemetry-specification/b
 **jaxrs-1.0 (INTERNAL)**
  * ChildClassOnInterface.call
  * ChildClassWithPath.call
- * **POST /a** (?)
+ * POST /a
  * Test1.hello
 
 **jaxrs-2.0 (INTERNAL)**
  * ChildClassOnInterface.call
  * ChildClassWithPath.call
- * **POST /a** (?)
+ * POST /a
  * PrematchRequestFilter.filter
  * Test1.hello
 
