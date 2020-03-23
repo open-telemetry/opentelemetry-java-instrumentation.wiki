@@ -162,56 +162,79 @@ Should conform to (soon to be merged) https://github.com/open-telemetry/opentele
 
 Only guidance is https://github.com/open-telemetry/opentelemetry-specification/blob/master/specification/api-tracing.md#span.
 
+**aws-sdk-1.11 (INTERNAL)**
+ * DynamoDBv2.CreateTable
+ * EC2.AllocateAddress
+ * Kinesis.DeleteStream
+ * RDS.DeleteOptionGroup
+ * S3.CreateBucket
+ * S3.GetObject
+ * S3.HeadBucket
+ * SQS.CreateQueue
+ * SQS.SendMessage
+
+**aws-sdk-2.2 (INTERNAL)**
+ * DynamoDb.CreateTable
+ * Ec2.AllocateAddress
+ * Kinesis.DeleteStream
+ * Rds.DeleteOptionGroup
+ * S3.CreateBucket
+ * S3.GetObject
+ * Sqs.CreateQueue
+ * Sqs.SendMessage
+
 **dropwizard-views-0.7 (INTERNAL)**
- * view.render
+ * Render /views/ftl/utf8.ftl
+ * Render /views/mustache/utf8.mustache
 
 **finatra-2.9 (INTERNAL)**
- * finatra.controller
+ * FinatraController
 
 **hibernate (INTERNAL)**
- * hibernate.criteria.list
- * hibernate.criteria.scroll
- * hibernate.criteria.uniqueResult
- * hibernate.delete
- * hibernate.get
- * hibernate.insert
- * hibernate.iterate
- * hibernate.lock
- * hibernate.merge
- * hibernate.persist
- * hibernate.procedure.getOutputs
- * hibernate.query.executeUpdate
- * hibernate.query.list
- * hibernate.query.scroll
- * hibernate.query.uniqueResult
- * hibernate.refresh
- * hibernate.replicate
- * hibernate.save
- * hibernate.saveOrUpdate
- * hibernate.session
- * hibernate.transaction.commit
- * hibernate.update
-
-**spring-webflux-5.0 (SERVER)**
- * EchoHandlerFunction.handle
- * ResourceWebHandler.handle
- * TestController.getFooModel
- * _Notes_
-   * Report as `INTERNAL` span kind
+ * Criteria.list
+ * Criteria.scroll
+ * Criteria.uniqueResult
+ * from Value
+ * from Value where id = ?
+ * ProcedureCall.getOutputs TEST_PROC
+ * SELECT * FROM Value
+ * Session
+ * Session.delete Value
+ * Session.get Value
+ * Session.insert Value
+ * Session.lock Value
+ * Session.merge Value
+ * Session.persist Value
+ * Session.refresh Value
+ * Session.replicate
+ * Session.replicate Value
+ * Session.saveOrUpdate Value
+ * Session.save Value
+ * Session.update Value
+ * Transaction.commit
+ * update Value set name = ?
 
 **java-util-logging (INTERNAL)**
  * log.message
 
 **jaxrs-1.0 (INTERNAL)**
- * jax-rs.request
+ * ChildClassOnInterface.call
+ * ChildClassWithPath.call
+ * **POST /a** (?)
+ * Test1.hello
 
 **jaxrs-2.0 (INTERNAL)**
- * jax-rs.request
- * jax-rs.request.abort
+ * ChildClassOnInterface.call
+ * ChildClassWithPath.call
+ * **POST /a** (?)
+ * PrematchRequestFilter.filter
+ * Test1.hello
 
 **jsp-2.3 (INTERNAL)**
- * jsp.compile
- * jsp.render
+ * Compile /getQuery.jsp
+ * Compile /includes/includeHtml.jsp
+ * Render /getQuery.jsp
+ * Render /includes/includeHtml.jsp
 
 **log4j-1.1 (INTERNAL)**
  * log.message
@@ -231,17 +254,68 @@ Only guidance is https://github.com/open-telemetry/opentelemetry-specification/b
  * GET /query
 
 **rxjava-1.0 (INTERNAL)**
- * hystrix.cmd
+ * ExampleGroup.HystrixObservableChainTest$1.execute
+ * ExampleGroup.HystrixObservableTest$1.execute
+ * ExampleGroup.HystrixObservableTest$2.execute
+ * ExampleGroup.HystrixObservableTest$2.fallback
+ * ExampleGroup.HystrixTest$1.execute
+ * ExampleGroup.HystrixTest$2.execute
+ * ExampleGroup.HystrixTest$2.fallback
+ * FailingGroup.HystrixObservableTest$3.execute
+ * FailingGroup.HystrixObservableTest$3.fallback
+ * OtherGroup.HystrixObservableChainTest$2.execute
+
+**servlet (INTERNAL)**
+ * .doFilter
+ * HttpServletResponse.sendError
+ * HttpServletResponse.sendRedirect
+ * HttpServlet.service
+ * HttpServletTest$1.doGet
+ * HttpServletTest$2.doGet
+ * servlet.forward
+ * servlet.include
+ * TestFilter.doFilter
+ * TestServlet.doGet
 
 **spring-data-1.8 (INTERNAL)**
- * repository.operation
+ * CrudRepository.delete
+ * CrudRepository.deleteAll
+ * CrudRepository.deleteById
+ * CrudRepository.findAll
+ * CrudRepository.findById
+ * CrudRepository.save
+ * ElasticsearchRepository.index
+ * JpaCustomerRepository.findByLastName
+ * JpaRepository.findAll
 
 **spring-scheduling-3.1 (INTERNAL)**
- * scheduled.call
+ * IntervalTask.run
+ * TriggerTask.run
+
+**spring-webflux-5.0 (INTERNAL)**
+ * EchoHandlerFunction.handle
+ * ResourceWebHandler.handle
+ * TestController.getFooModel
 
 **spring-webmvc-3.1 (INTERNAL)**
- * response.render
- * spring.handler
+ * Render RedirectView
+ * TestController.error
+ * TestController.exception
+ * TestController.path_param
+ * TestController.query_param
+ * TestController.redirect
+ * TestController.success
 
 **trace-annotation (INTERNAL)**
- * trace.annotation
+ * AnnotationTracedCallable.call
+ * ConfigTracedCallable.call
+ * SayTracedHello$1.call
+ * SayTracedHello.sayERROR
+ * SayTracedHello.sayHello
+ * SayTracedHello.sayHELLOsayHA
+ * TraceAnnotationsTest$1.call
+
+**twilio (CLIENT)**
+ * CallCreator.create
+ * MessageCreator.create
+ * MessageCreator.createAsync
