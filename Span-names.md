@@ -48,18 +48,16 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
 
 **netty-4.0 (CLIENT)**
  * CONNECT
+   * Only captured if there is an error connecting to remote host (before we know if user is going to send GET/POST/etc), and (for better or worse?) this applies to all Netty client connections (not only HTTP)
  * HTTP GET/POST/etc
- * _Notes_
-   * CONNECT span is only captured if there is an error connecting to remote host (before we know if user is going to send GET/POST/etc), and (for better or worse?) this applies to all Netty client connections (not only HTTP)
 
 **netty-4.0 (SERVER)**
  * HTTP GET/POST/etc
 
 **netty-4.1 (CLIENT)**
  * CONNECT
+   * Only captured if there is an error connecting to remote host (before we know if user is going to send GET/POST/etc), and (for better or worse?) this applies to all Netty client connections (not only HTTP)
  * HTTP GET/POST/etc
- * _Notes_
-   * See notes above for netty-4.0
 
 **netty-4.1 (SERVER)**
  * HTTP GET/POST/etc
