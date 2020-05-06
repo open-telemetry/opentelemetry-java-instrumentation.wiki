@@ -94,7 +94,7 @@ Should conform to https://github.com/open-telemetry/opentelemetry-specification/
 
 ## Database
 
-Should conform to https://github.com/open-telemetry/opentelemetry-specification/blob/master/specification/data-database.md.
+Should conform to https://github.com/open-telemetry/opentelemetry-specification/blob/master/specification/trace/semantic_conventions/database.md.
 
 **cassandra-3.0 (CLIENT)**
  * CREATE TABLE sync_test.users ( id UUID PRIMARY KEY, name text )
