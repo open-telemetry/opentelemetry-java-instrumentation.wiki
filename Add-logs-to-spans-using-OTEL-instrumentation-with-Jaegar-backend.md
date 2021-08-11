@@ -4,9 +4,9 @@ At the time of writing, in August 2021, OTEL spans have no mechanism to add logs
 
 ## Workaround:
 
-As we saw [here](https://github.com/open-telemetry/opentelemetry-java-instrumentation/discussions/2969#discussioncomment-1153998), jaegar backend interprets OTEL exceptions in way where the contents of the event are put in as Logs in the associated span.
+As we saw [here](https://github.com/open-telemetry/opentelemetry-java-instrumentation/discussions/2969#discussioncomment-1153998), jaegar backend interprets OTEL exceptions in way where the contents of the exception are put in as Logs in the associated span.
 
-Now, exceptions are a form of events, so we can replicate this behavior by:
+Now, exceptions are a form of events, and it seems jaegar backend interprets events as Logs. So we can replicate this behavior by:
 
 1. Creating a custom log appender
 2. make it create an OTEL event populate logging details in it.
