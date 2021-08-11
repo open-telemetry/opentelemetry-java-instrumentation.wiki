@@ -63,9 +63,9 @@ public class SpanLogsAppender extends AppenderBase<ILoggingEvent> {
         }
     }
 }
-`
+```
 
-** My local versions: **
+**My local versions:**
 spring boot : 2.5.1
 io.opentelemetry.opentelemetry-bom : 1.2.0
 jaegar backend: 1.18 (windows)
