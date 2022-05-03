@@ -1,4 +1,4 @@
-# Welcome to the opentelemetry-auto-instr-java wiki!
+# Welcome to the OpenTelemetry Auto Instrumentation Java wiki!
 
 
 
